@@ -1,138 +1,45 @@
-<!DOCTYPE html>
-<html lang="tr" class="dark">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Whatsep - Modern Mesajlaşma</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        wa: {
-                            bg: '#111b21',
-                            panel: '#202c33',
-                            hover: '#2a3942',
-                            active: '#2a3942',
-                            border: '#222d34',
-                            green: '#00a884',
-                            greenHover: '#008f6f',
-                            outBubble: '#005c4b',
-                            inBubble: '#202c33',
-                            textPrimary: '#e9edef',
-                            textSecondary: '#8696a0',
-                            inputBg: '#2a3942'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Özel Kaydırma Çubuğu (Scrollbar) Tasarımı */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(134, 150, 160, 0.3);
-            border-radius: 3px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(134, 150, 160, 0.5);
-        }
-
-        /* Sohbet Arka Plan Deseni (Subtle WhatsApp-like pattern) */
-        .chat-bg {
-            background-color: #0b141a;
-            background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
-            background-size: 24px 24px;
-        }
-
-        /* Mesaj Baloncuğu Kuyrukları ve Animasyonlar */
-        @keyframes fadeInScale {
-            from {
-                opacity: 0;
-                transform: translateY(8px) scale(0.98);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-        .message-anim {
-            animation: fadeInScale 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        /* Yazıyor animasyonu noktaları */
-        .typing-dot {
-            animation: typingBounce 1.4s infinite ease-in-out both;
-        }
-        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
-        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
-        @keyframes typingBounce {
-            0%, 80%, 100% { transform: scale(0); }
-            40% { transform: scale(1); }
-        }
-    </style>
-</head>
-<body class="bg-wa-bg text-wa-textPrimary font-sans antialiased h-screen w-screen overflow-hidden select-none">
-
-    <!-- BİLDİRİM TOAST (Alert yerine kullanılır) -->
-    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-    <!-- 1. KARŞILAMA VE KULLANICI ADI GİRİŞ EKRANI (MODAL) -->
-    <div id="welcome-modal" class="fixed inset-0 z-40 bg-[#0b141a]/95 backdrop-blur-md flex items-center justify-center p-4 transition-opacity duration-300">
-        <div class="bg-wa-panel border border-wa-border rounded-2xl shadow-2xl max-w-md w-full p-8 text-center transform transition-all">
-            <div class="w-20 h-20 bg-wa-green/20 text-wa-green rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner">
-                <i class="fa-brands fa-whatsapp text-5xl"></i>
-            </div>
-            <h1 class="text-3xl font-bold tracking-tight mb-2 text-white">Whatsep'e Hoş Geldiniz</h1>
-            <p class="text-wa-textSecondary text-sm mb-8">Sohbete başlamak ve arkadaşlarınızla bağlantıda kalmak için lütfen adınızı girin.</p>
-            
-            <form id="welcome-form" class="space-y-4">
-                <div class="text-left">
-                    <label for="username-input" class="block text-xs font-medium text-wa-textSecondary uppercase tracking-wider mb-2">Adınız veya Takma Adınız</label>
-                    <input type="text" id="username-input" required maxlength="25" placeholder="Örn: Ahmet Yılmaz" 
-                        class="w-full bg-wa-inputBg text-white placeholder-wa-textSecondary/60 px-4 py-3.5 rounded-xl border border-transparent focus:border-wa-green focus:outline-none transition-colors text-base">
+<!-- ... existing code ... -->
+                    <!-- Sağ Üst Aksiyonlar: Sohbeti Temizle -->
+                    <div class="flex items-center gap-2">
+                        <span id="realtime-badge" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] text-wa-green bg-wa-green/10 px-2.5 py-1 rounded-full border border-wa-green/20">
+                            <span class="w-1.5 h-1.5 rounded-full bg-wa-green animate-pulse"></span> Canlı Bağlantı
+                        </span>
+                    </div>
+                </header>
+<!-- ... existing code ... -->
+            <!-- Seçili Kişi Yoksa Gösterilecek Karşılama Ekranı -->
+            <div id="empty-chat-state" class="flex-1 flex flex-col items-center justify-center p-8 text-center bg-wa-panel/30">
+                <div class="w-24 h-24 rounded-full bg-wa-panel flex items-center justify-center mb-6 border border-wa-border shadow-xl">
+                    <i class="fa-brands fa-whatsapp text-5xl text-wa-green/80"></i>
                 </div>
-                <button type="submit" 
-                    class="w-full bg-wa-green hover:bg-wa-greenHover text-[#111b21] font-semibold py-3.5 px-6 rounded-xl transition-all duration-200 shadow-lg shadow-wa-green/20 flex items-center justify-center gap-2 cursor-pointer">
-                    <span>Sohbete Başla</span>
-                    <i class="fa-solid fa-arrow-right"></i>
-                </button>
-            </form>
-        </div>
-    </div>
-
+                <h2 class="text-2xl font-light text-white mb-2">Whatsep Canlı Sohbet</h2>
+                <p class="text-wa-textSecondary text-sm max-w-md leading-relaxed">
+                    Başka bir cihazdan veya sekmeden giriş yapan arkadaşınızın tam kullanıcı adını <strong class="text-wa-green font-medium">"Arkadaş Ekle"</strong> ile ekleyin. Eklediğinizde siz de onun listesinde otomatik olarak görünürsünüz!
+                </p>
+                <div class="mt-8 flex items-center gap-2 text-xs text-wa-textSecondary/70">
+                    <i class="fa-solid fa-bolt text-wa-green"></i>
+                    <span>Gerçek zamanlı bulut senkronizasyonu aktif.</span>
+                </div>
+            </div>
+<!-- ... existing code ... -->
     <!-- 2. ARKADAŞ EKLEME MODALI -->
     <div id="add-friend-modal" class="fixed inset-0 z-30 bg-black/70 backdrop-blur-xs hidden items-center justify-center p-4">
         <div class="bg-wa-panel border border-wa-border rounded-2xl shadow-2xl max-w-sm w-full p-6 transform transition-all">
-            <div class="flex items-center justify-between mb-5">
+            <div class="flex items-center justify-between mb-4">
                 <h2 class="text-xl font-semibold text-white flex items-center gap-2">
                     <i class="fa-solid fa-user-plus text-wa-green text-lg"></i>
-                    Yeni Arkadaş Ekle
+                    Arkadaş Ekle
                 </h2>
                 <button id="close-friend-modal" class="text-wa-textSecondary hover:text-white p-1.5 rounded-lg hover:bg-wa-hover transition-colors">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
+            <p class="text-xs text-wa-textSecondary mb-4 leading-relaxed">
+                Arkadaşınızın Whatsep'e giriş yaptığı tam adını yazın. Eklediğiniz an ikinizin listesinde de sohbet açılacaktır.
+            </p>
             <form id="add-friend-form" class="space-y-4">
                 <div>
-                    <label for="friend-name-input" class="block text-xs font-medium text-wa-textSecondary uppercase tracking-wider mb-2">Kişi Adı</label>
+                    <label for="friend-name-input" class="block text-xs font-medium text-wa-textSecondary uppercase tracking-wider mb-2">Arkadaşınızın Adı</label>
                     <input type="text" id="friend-name-input" required maxlength="25" placeholder="Örn: Zeynep Kaya" 
                         class="w-full bg-wa-inputBg text-white placeholder-wa-textSecondary/60 px-4 py-3 rounded-xl border border-transparent focus:border-wa-green focus:outline-none transition-colors">
                 </div>
@@ -140,121 +47,14 @@
                     <button type="button" id="cancel-friend-btn" class="flex-1 bg-wa-hover hover:bg-wa-border text-wa-textPrimary font-medium py-2.5 px-4 rounded-xl transition-colors">
                         İptal
                     </button>
-                    <button type="submit" class="flex-1 bg-wa-green hover:bg-wa-greenHover text-[#111b21] font-semibold py-2.5 px-4 rounded-xl transition-colors">
-                        Ekle
+                    <button type="submit" id="submit-friend-btn" class="flex-1 bg-wa-green hover:bg-wa-greenHover text-[#111b21] font-semibold py-2.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-2">
+                        <span>Ekle</span>
                     </button>
                 </div>
             </form>
         </div>
     </div>
-
-    <!-- 3. ANA UYGULAMA ARAYÜZÜ -->
-    <div id="app-container" class="h-full w-full flex overflow-hidden opacity-0 transition-opacity duration-300">
-        
-        <!-- SOL PANEL: KİŞİLER LİSTESİ -->
-        <aside id="sidebar" class="w-full md:w-[360px] lg:w-[400px] bg-wa-bg border-r border-wa-border flex flex-col h-full shrink-0">
-            
-            <!-- Üst Kullanıcı Profili Başlığı -->
-            <header class="h-16 bg-wa-panel px-4 flex items-center justify-between border-b border-wa-border shrink-0">
-                <div class="flex items-center gap-3">
-                    <div id="current-user-avatar" class="w-10 h-10 rounded-full bg-wa-green text-[#111b21] font-bold flex items-center justify-center text-lg shadow-sm">
-                        ?
-                    </div>
-                    <div>
-                        <h2 id="current-user-name" class="font-semibold text-sm text-white leading-tight">Kullanıcı</h2>
-                        <span class="text-xs text-wa-green flex items-center gap-1">
-                            <span class="w-2 h-2 rounded-full bg-wa-green inline-block"></span> Çevrimiçi
-                        </span>
-                    </div>
-                </div>
-                <div class="flex items-center gap-1">
-                    <!-- Hızlı Arkadaş Ekle İkon Butonu -->
-                    <button id="open-friend-modal-icon" title="Arkadaş Ekle" class="w-9 h-9 rounded-full hover:bg-wa-hover text-wa-textSecondary hover:text-white flex items-center justify-center transition-colors">
-                        <i class="fa-solid fa-user-plus"></i>
-                    </button>
-                    <!-- Verileri Sıfırla / Çıkış Butonu -->
-                    <button id="reset-app-btn" title="İsmi Değiştir / Sıfırla" class="w-9 h-9 rounded-full hover:bg-wa-hover text-wa-textSecondary hover:text-red-400 flex items-center justify-center transition-colors">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                    </button>
-                </div>
-            </header>
-
-            <!-- Arama ve Arkadaş Ekle Butonu Alanı -->
-            <div class="p-3 bg-wa-bg border-b border-wa-border space-y-2.5 shrink-0">
-                <button id="open-friend-modal-btn" class="w-full bg-wa-green/15 hover:bg-wa-green/25 text-wa-green border border-wa-green/30 font-medium py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2 text-sm cursor-pointer">
-                    <i class="fa-solid fa-plus"></i>
-                    <span>Arkadaş Ekle</span>
-                </button>
-                <div class="relative">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-wa-textSecondary text-sm"></i>
-                    <input type="text" id="search-contacts" placeholder="Kişilerde ara..." 
-                        class="w-full bg-wa-panel text-sm text-white placeholder-wa-textSecondary pl-10 pr-4 py-2 rounded-xl focus:outline-none focus:ring-1 focus:ring-wa-green transition-all">
-                </div>
-            </div>
-
-            <!-- Kişiler Başlığı -->
-            <div class="px-4 py-2 text-xs font-semibold text-wa-textSecondary uppercase tracking-wider flex justify-between items-center">
-                <span>Kişiler</span>
-                <span id="contact-count" class="bg-wa-panel px-2 py-0.5 rounded-full text-[11px]">0</span>
-            </div>
-
-            <!-- Kişiler Listesi (Dinamik) -->
-            <div id="contacts-list" class="flex-1 overflow-y-auto divide-y divide-wa-border/40">
-                <!-- Kişiler JS ile buraya eklenecek -->
-            </div>
-        </aside>
-
-        <!-- SAĞ PANEL: SOHBET ALANI -->
-        <main id="chat-area" class="hidden md:flex flex-1 flex-col h-full bg-[#0b141a] relative">
-            
-            <!-- Seçili Kişi Yoksa Gösterilecek Karşılama Ekranı -->
-            <div id="empty-chat-state" class="flex-1 flex flex-col items-center justify-center p-8 text-center bg-wa-panel/30">
-                <div class="w-24 h-24 rounded-full bg-wa-panel flex items-center justify-center mb-6 border border-wa-border shadow-xl">
-                    <i class="fa-brands fa-whatsapp text-5xl text-wa-green/80"></i>
-                </div>
-                <h2 class="text-2xl font-light text-white mb-2">Whatsep Web</h2>
-                <p class="text-wa-textSecondary text-sm max-w-md leading-relaxed">
-                    Mesajlaşmaya başlamak için sol menüden bir kişi seçin veya <strong class="text-wa-green font-medium">"Arkadaş Ekle"</strong> butonuna tıklayarak yeni bir sohbet başlatın.
-                </p>
-                <div class="mt-8 flex items-center gap-2 text-xs text-wa-textSecondary/70">
-                    <i class="fa-solid fa-lock"></i>
-                    <span>Mesajlarınız tarayıcınızda yerel olarak güvenle saklanır.</span>
-                </div>
-            </div>
-
-            <!-- Aktif Sohbet Ekranı (Başlangıçta Gizli) -->
-            <div id="active-chat-container" class="hidden flex-col h-full w-full">
-                
-                <!-- Sohbet Üst Başlığı -->
-                <header class="h-16 bg-wa-panel px-4 flex items-center justify-between border-b border-wa-border shrink-0 z-10">
-                    <div class="flex items-center gap-3">
-                        <!-- Mobil Geri Dön Butonu -->
-                        <button id="mobile-back-btn" class="md:hidden text-wa-textSecondary hover:text-white p-2 -ml-2 rounded-lg">
-                            <i class="fa-solid fa-arrow-left text-lg"></i>
-                        </button>
-                        <div id="chat-header-avatar" class="w-10 h-10 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-base shrink-0">
-                            A
-                        </div>
-                        <div>
-                            <h3 id="chat-header-name" class="font-semibold text-white text-base leading-tight">Kişi Adı</h3>
-                            <p id="chat-header-status" class="text-xs text-wa-textSecondary">çevrimiçi</p>
-                        </div>
-                    </div>
-
-                    <!-- Sağ Üst Aksiyonlar: Karşı Taraf Adına Mesaj Simülasyonu & Sohbeti Temizle -->
-                    <div class="flex items-center gap-2">
-                        <button id="simulate-reply-btn" title="Karşı taraftan örnek mesaj gelmesini tetikle" 
-                            class="bg-wa-hover hover:bg-wa-border text-xs text-wa-textPrimary px-3 py-1.5 rounded-lg border border-wa-border/80 transition-colors flex items-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-reply text-wa-green"></i>
-                            <span class="hidden sm:inline">Yanıt Simüle Et</span>
-                        </button>
-                        <button id="clear-chat-btn" title="Sohbet geçmişini temizle" 
-                            class="w-9 h-9 rounded-full hover:bg-wa-hover text-wa-textSecondary hover:text-red-400 flex items-center justify-center transition-colors">
-                            <i class="fa-solid fa-trash-can text-sm"></i>
-                        </button>
-                    </div>
-                </header>
-
+<!-- ... existing code ... -->
                 <!-- Mesajların Listelendiği Alan -->
                 <div id="messages-container" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3 chat-bg flex flex-col">
                     <!-- Mesaj baloncukları JS ile buraya eklenecek -->
@@ -276,376 +76,438 @@
         </main>
     </div>
 
-    <script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, addDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
         /**
-         * Whatsep - Tek Dosya Modern Mesajlaşma Uygulaması
-         * Tüm veriler LocalStorage üzerinde tutulur.
+         * Whatsep - Gerçek Zamanlı Çok Kullanıcılı Mesajlaşma Uygulaması
+         * Bulut veritabanı üzerinden farklı cihazlar ve sekmeler arası canlı senkronizasyon sağlar.
          */
-        document.addEventListener('DOMContentLoaded', () => {
-            // --- UYGULAMA DURUMU (STATE) ---
-            const STORAGE_KEY = 'whatsep_app_data_v1';
-            let state = {
-                currentUser: null, // { name: string, avatarColor: string }
-                contacts: [],      // [{ id: string, name: string, color: string, lastSeen: string }]
-                messages: {},      // { [contactId]: [{ id: string, sender: 'me'|'them', text: string, time: string }] }
-                activeContactId: null
+        
+        // Firebase Yapılandırması
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'whatsep-realtime-app';
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Uygulama Durumu (State)
+        let currentUser = null;      // { username: string, normalized: string, color: string }
+        let contacts = [];           // [{ username: string, normalized: string, color: string, updatedAt: number, lastMessage: string, lastTime: string }]
+        let activeContact = null;    // Seçili arkadaş objesi
+        let unsubscribeContacts = null;
+        let unsubscribeMessages = null;
+        let isAuthReady = false;
+
+        const avatarColors = [
+            'bg-emerald-600', 'bg-blue-600', 'bg-purple-600', 
+            'bg-amber-600', 'bg-rose-600', 'bg-cyan-600', 'bg-indigo-600'
+        ];
+
+        // DOM Elementleri
+        const welcomeModal = document.getElementById('welcome-modal');
+        const welcomeForm = document.getElementById('welcome-form');
+        const usernameInput = document.getElementById('username-input');
+        const appContainer = document.getElementById('app-container');
+
+        const currentUserAvatar = document.getElementById('current-user-avatar');
+        const currentUserName = document.getElementById('current-user-name');
+        const resetAppBtn = document.getElementById('reset-app-btn');
+
+        const addFriendModal = document.getElementById('add-friend-modal');
+        const addFriendForm = document.getElementById('add-friend-form');
+        const friendNameInput = document.getElementById('friend-name-input');
+        const openFriendModalBtn = document.getElementById('open-friend-modal-btn');
+        const openFriendModalIcon = document.getElementById('open-friend-modal-icon');
+        const closeFriendModalBtn = document.getElementById('close-friend-modal');
+        const cancelFriendBtn = document.getElementById('cancel-friend-btn');
+
+        const searchContactsInput = document.getElementById('search-contacts');
+        const contactsListEl = document.getElementById('contacts-list');
+        const contactCountEl = document.getElementById('contact-count');
+
+        const sidebarEl = document.getElementById('sidebar');
+        const chatAreaEl = document.getElementById('chat-area');
+        const emptyChatState = document.getElementById('empty-chat-state');
+        const activeChatContainer = document.getElementById('active-chat-container');
+        const mobileBackBtn = document.getElementById('mobile-back-btn');
+
+        const chatHeaderAvatar = document.getElementById('chat-header-avatar');
+        const chatHeaderName = document.getElementById('chat-header-name');
+        const chatHeaderStatus = document.getElementById('chat-header-status');
+
+        const messagesContainer = document.getElementById('messages-container');
+        const messageForm = document.getElementById('message-form');
+        const messageInput = document.getElementById('message-input');
+
+        // Yardımcı Fonksiyonlar
+        function normalizeName(name) {
+            return name.trim().toLocaleLowerCase('tr-TR').replace(/\s+/g, ' ');
+        }
+
+        function getInitials(name) {
+            if (!name) return '?';
+            const parts = name.trim().split(' ');
+            if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+            return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        }
+
+        function getColorForName(name) {
+            let hash = 0;
+            for (let i = 0; i < name.length; i++) {
+                hash = name.charCodeAt(i) + ((hash << 5) - hash);
+            }
+            return avatarColors[Math.abs(hash) % avatarColors.length];
+        }
+
+        function formatTime(timestamp) {
+            if (!timestamp) return '';
+            const date = new Date(timestamp);
+            return date.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function getChatRoomId(normUserA, normUserB) {
+            // İki kullanıcı arasında her zaman aynı ortak oda ID'sini üretir
+            const sorted = [normUserA, normUserB].sort();
+            return encodeURIComponent(sorted[0]) + '__' + encodeURIComponent(sorted[1]);
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColor = type === 'error' ? 'bg-red-600' : 'bg-wa-panel border border-wa-green/50';
+            const icon = type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check text-wa-green';
+            
+            toast.className = `${bgColor} text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-medium transform transition-all duration-300 translate-x-full opacity-0`;
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${escapeHTML(message)}</span>`;
+            
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-x-full', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-x-full', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // 1. Kimlik Doğrulama Başlatma (Kural 3: Sorgulardan önce oturum aç)
+        async function initAuth() {
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                isAuthReady = true;
+                usernameInput.focus();
+            } catch (error) {
+                console.error("Bağlantı hatası:", error);
+                showToast("Sunucuya bağlanırken bir hata oluştu. Lütfen sayfayı yenileyin.", "error");
+            }
+        }
+
+        // 2. Kullanıcı Girişi ve Kaydı
+        welcomeForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!isAuthReady || !auth.currentUser) {
+                showToast("Bağlantı hazırlanıyor, lütfen bir saniye bekleyin...", "error");
+                return;
+            }
+
+            const rawName = usernameInput.value.trim();
+            if (!rawName) return;
+
+            const normalized = normalizeName(rawName);
+            const userColor = getColorForName(normalized);
+
+            currentUser = {
+                username: rawName,
+                normalized: normalized,
+                color: userColor
             };
 
-            // Avatar renk paleti
-            const avatarColors = [
-                'bg-emerald-600', 'bg-blue-600', 'bg-purple-600', 
-                'bg-amber-600', 'bg-rose-600', 'bg-cyan-600', 'bg-indigo-600'
-            ];
+            try {
+                // Kullanıcıyı genel kullanıcı dizinine kaydet
+                const userDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'whatsep_users', encodeURIComponent(normalized));
+                await setDoc(userDocRef, {
+                    username: rawName,
+                    normalized: normalized,
+                    color: userColor,
+                    lastActive: Date.now()
+                }, { merge: true });
 
-            // Gerçekçi otomatik yanıt havuzu
-            const autoReplies = [
-                "Selam! Nasılsın, her şey yolunda mı?",
-                "Harika fikir, kesinlikle katılıyorum! 👍",
-                "Şu an biraz yoğunum ama en kısa sürede detaylı konuşalım.",
-                "Bunu duyduğuma çok sevindim 😊",
-                "Tamamdır, anlaştık!",
-                "Vay canına, gerçekten mi? Biraz daha anlatsana.",
-                "Whatsep üzerinden konuşmak çok pratikmiş!",
-                "Akşam müsait olursan bir kahve içelim mi? ☕",
-                "Mesajını aldım, hemen bakıyorum.",
-                "Haha, çok iyiymiş bu! 😄"
-            ];
-
-            // --- DOM ELEMENTLERİ ---
-            const welcomeModal = document.getElementById('welcome-modal');
-            const welcomeForm = document.getElementById('welcome-form');
-            const usernameInput = document.getElementById('username-input');
-            const appContainer = document.getElementById('app-container');
-
-            const currentUserAvatar = document.getElementById('current-user-avatar');
-            const currentUserName = document.getElementById('current-user-name');
-            const resetAppBtn = document.getElementById('reset-app-btn');
-
-            const addFriendModal = document.getElementById('add-friend-modal');
-            const addFriendForm = document.getElementById('add-friend-form');
-            const friendNameInput = document.getElementById('friend-name-input');
-            const openFriendModalBtn = document.getElementById('open-friend-modal-btn');
-            const openFriendModalIcon = document.getElementById('open-friend-modal-icon');
-            const closeFriendModalBtn = document.getElementById('close-friend-modal');
-            const cancelFriendBtn = document.getElementById('cancel-friend-btn');
-
-            const searchContactsInput = document.getElementById('search-contacts');
-            const contactsListEl = document.getElementById('contacts-list');
-            const contactCountEl = document.getElementById('contact-count');
-
-            const sidebarEl = document.getElementById('sidebar');
-            const chatAreaEl = document.getElementById('chat-area');
-            const emptyChatState = document.getElementById('empty-chat-state');
-            const activeChatContainer = document.getElementById('active-chat-container');
-            const mobileBackBtn = document.getElementById('mobile-back-btn');
-
-            const chatHeaderAvatar = document.getElementById('chat-header-avatar');
-            const chatHeaderName = document.getElementById('chat-header-name');
-            const chatHeaderStatus = document.getElementById('chat-header-status');
-            const simulateReplyBtn = document.getElementById('simulate-reply-btn');
-            const clearChatBtn = document.getElementById('clear-chat-btn');
-
-            const messagesContainer = document.getElementById('messages-container');
-            const messageForm = document.getElementById('message-form');
-            const messageInput = document.getElementById('message-input');
-
-            // --- YARDIMCI FONKSİYONLAR ---
-            function saveState() {
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                } catch (e) {
-                    console.error("LocalStorage kayıt hatası:", e);
-                }
-            }
-
-            function loadState() {
-                try {
-                    const saved = localStorage.getItem(STORAGE_KEY);
-                    if (saved) {
-                        const parsed = JSON.parse(saved);
-                        state = { ...state, ...parsed };
-                    }
-                } catch (e) {
-                    console.error("LocalStorage okuma hatası:", e);
-                }
-            }
-
-            function getInitials(name) {
-                if (!name) return '?';
-                const parts = name.trim().split(' ');
-                if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
-                return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-            }
-
-            function getRandomColor() {
-                return avatarColors[Math.floor(Math.random() * avatarColors.length)];
-            }
-
-            function getCurrentTime() {
-                const now = new Date();
-                return now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-            }
-
-            function showToast(message, type = 'success') {
-                const container = document.getElementById('toast-container');
-                const toast = document.createElement('div');
-                const bgColor = type === 'error' ? 'bg-red-600' : 'bg-wa-panel border border-wa-green/50';
-                const icon = type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check text-wa-green';
-                
-                toast.className = `${bgColor} text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-medium transform transition-all duration-300 translate-x-full opacity-0`;
-                toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${escapeHTML(message)}</span>`;
-                
-                container.appendChild(toast);
-                requestAnimationFrame(() => {
-                    toast.classList.remove('translate-x-full', 'opacity-0');
-                });
-
-                setTimeout(() => {
-                    toast.classList.add('translate-x-full', 'opacity-0');
-                    setTimeout(() => toast.remove(), 300);
-                }, 3000);
-            }
-
-            function escapeHTML(str) {
-                const div = document.createElement('div');
-                div.textContent = str;
-                return div.innerHTML;
-            }
-
-            // --- BAŞLANGIÇ VE KULLANICI GİRİŞİ ---
-            function initApp() {
-                loadState();
-
-                if (state.currentUser && state.currentUser.name) {
-                    // Kullanıcı zaten kayıtlıysa karşılama ekranını gizle
-                    welcomeModal.classList.add('hidden');
-                    appContainer.classList.remove('opacity-0');
-                    renderUserProfile();
-                    renderContacts();
-                    
-                    // Eğer önceden açık bir sohbet varsa onu yükle (masaüstünde)
-                    if (state.activeContactId && state.contacts.some(c => c.id === state.activeContactId)) {
-                        selectContact(state.activeContactId, false);
-                    }
-                } else {
-                    // İlk açılış: Varsayılan 2 örnek arkadaş ekleyelim ki kullanıcı isterse hemen test edebilsin
-                    if (state.contacts.length === 0) {
-                        const demoId1 = 'contact_' + Date.now() + '_1';
-                        const demoId2 = 'contact_' + Date.now() + '_2';
-                        state.contacts = [
-                            { id: demoId1, name: 'Aslı Yılmaz', color: 'bg-purple-600' },
-                            { id: demoId2, name: 'Caner Demir', color: 'bg-blue-600' }
-                        ];
-                        state.messages[demoId1] = [
-                            { id: 'm1', sender: 'them', text: 'Merhaba! Whatsep’e hoş geldin 👋', time: getCurrentTime() }
-                        ];
-                        state.messages[demoId2] = [];
-                    }
-                    usernameInput.focus();
-                }
-            }
-
-            welcomeForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const name = usernameInput.value.trim();
-                if (!name) return;
-
-                state.currentUser = {
-                    name: name,
-                    color: 'bg-wa-green'
-                };
-                saveState();
-
+                // Arayüzü aç
                 welcomeModal.classList.add('opacity-0', 'pointer-events-none');
                 setTimeout(() => {
                     welcomeModal.classList.add('hidden');
                     appContainer.classList.remove('opacity-0');
                 }, 300);
 
-                renderUserProfile();
-                renderContacts();
-                showToast(`Hoş geldin, ${name}!`);
-            });
+                currentUserName.textContent = currentUser.username;
+                currentUserAvatar.textContent = getInitials(currentUser.username);
+                currentUserAvatar.className = `w-10 h-10 rounded-full ${currentUser.color} text-white font-bold flex items-center justify-center text-lg shadow-sm`;
 
-            function renderUserProfile() {
-                if (!state.currentUser) return;
-                currentUserName.textContent = state.currentUser.name;
-                currentUserAvatar.textContent = getInitials(state.currentUser.name);
+                // Arkadaş listesini gerçek zamanlı dinlemeye başla
+                listenToContacts();
+                showToast(`Hoş geldin, ${rawName}!`);
+            } catch (err) {
+                console.error("Giriş hatası:", err);
+                showToast("Giriş yapılırken hata oluştu.", "error");
+            }
+        });
+
+        // Çıkış / İsim Değiştirme
+        resetAppBtn.addEventListener('click', () => {
+            if (unsubscribeContacts) unsubscribeContacts();
+            if (unsubscribeMessages) unsubscribeMessages();
+            
+            currentUser = null;
+            activeContact = null;
+            contacts = [];
+            contactsListEl.innerHTML = '';
+            messagesContainer.innerHTML = '';
+            
+            activeChatContainer.classList.add('hidden');
+            activeChatContainer.classList.remove('flex');
+            emptyChatState.classList.remove('hidden');
+
+            appContainer.classList.add('opacity-0');
+            welcomeModal.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+            usernameInput.value = '';
+            usernameInput.focus();
+        });
+
+        // 3. Gerçek Zamanlı Karşılıklı Arkadaş Ekleme Sistemi
+        function openFriendModal() {
+            friendNameInput.value = '';
+            addFriendModal.classList.remove('hidden');
+            addFriendModal.classList.add('flex');
+            setTimeout(() => friendNameInput.focus(), 50);
+        }
+
+        function closeFriendModal() {
+            addFriendModal.classList.add('hidden');
+            addFriendModal.classList.remove('flex');
+        }
+
+        openFriendModalBtn.addEventListener('click', openFriendModal);
+        openFriendModalIcon.addEventListener('click', openFriendModal);
+        closeFriendModalBtn.addEventListener('click', closeFriendModal);
+        cancelFriendBtn.addEventListener('click', closeFriendModal);
+        addFriendModal.addEventListener('click', (e) => {
+            if (e.target === addFriendModal) closeFriendModal();
+        });
+
+        addFriendForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser || !auth.currentUser) return;
+
+            const friendRawName = friendNameInput.value.trim();
+            if (!friendRawName) return;
+
+            const friendNorm = normalizeName(friendRawName);
+
+            if (friendNorm === currentUser.normalized) {
+                showToast("Kendinizi arkadaş olarak ekleyemezsiniz.", "error");
+                return;
             }
 
-            // İsim değiştirme / Sıfırlama
-            resetAppBtn.addEventListener('click', () => {
-                // Modal veya hızlı isim güncelleme için karşılama ekranını tekrar açalım
-                usernameInput.value = state.currentUser ? state.currentUser.name : '';
-                welcomeModal.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
-                usernameInput.focus();
-            });
+            try {
+                // Karşı tarafın kayıtlı gerçek adını bulmaya çalış (varsa tam yazdığı büyük/küçük harfi alalım)
+                const targetUserRef = doc(db, 'artifacts', appId, 'public', 'data', 'whatsep_users', encodeURIComponent(friendNorm));
+                const targetSnap = await getDoc(targetUserRef);
+                
+                const displayFriendName = targetSnap.exists() ? targetSnap.data().username : friendRawName;
+                const friendColor = targetSnap.exists() ? targetSnap.data().color : getColorForName(friendNorm);
+                const now = Date.now();
 
-            // --- ARKADAŞ EKLEME İŞLEMLERİ ---
-            function openFriendModal() {
-                friendNameInput.value = '';
-                addFriendModal.classList.remove('hidden');
-                addFriendModal.classList.add('flex');
-                setTimeout(() => friendNameInput.focus(), 50);
-            }
+                const myKey = encodeURIComponent(currentUser.normalized);
+                const friendKey = encodeURIComponent(friendNorm);
 
-            function closeFriendModal() {
-                addFriendModal.classList.add('hidden');
-                addFriendModal.classList.remove('flex');
-            }
+                // A) Benim arkadaş listeme onu ekle
+                const myContactRef = doc(db, 'artifacts', appId, 'public', 'data', `whatsep_contacts_${myKey}`, friendKey);
+                await setDoc(myContactRef, {
+                    username: displayFriendName,
+                    normalized: friendNorm,
+                    color: friendColor,
+                    updatedAt: now
+                }, { merge: true });
 
-            openFriendModalBtn.addEventListener('click', openFriendModal);
-            openFriendModalIcon.addEventListener('click', openFriendModal);
-            closeFriendModalBtn.addEventListener('click', closeFriendModal);
-            cancelFriendBtn.addEventListener('click', closeFriendModal);
-
-            // Modal dışına tıklayınca kapatma
-            addFriendModal.addEventListener('click', (e) => {
-                if (e.target === addFriendModal) closeFriendModal();
-            });
-
-            addFriendForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const friendName = friendNameInput.value.trim();
-                if (!friendName) return;
-
-                const newContact = {
-                    id: 'contact_' + Date.now(),
-                    name: friendName,
-                    color: getRandomColor()
-                };
-
-                state.contacts.unshift(newContact);
-                state.messages[newContact.id] = [];
-                saveState();
+                // B) ONUN arkadaş listesine BENİ otomatik ekle (Karşılıklı senkronizasyon!)
+                const theirContactRef = doc(db, 'artifacts', appId, 'public', 'data', `whatsep_contacts_${friendKey}`, myKey);
+                await setDoc(theirContactRef, {
+                    username: currentUser.username,
+                    normalized: currentUser.normalized,
+                    color: currentUser.color,
+                    updatedAt: now
+                }, { merge: true });
 
                 closeFriendModal();
-                renderContacts();
-                selectContact(newContact.id);
-                showToast(`${friendName} kişilere eklendi!`);
-            });
+                showToast(`${displayFriendName} eklendi! Siz de onun listesinde göründünüz.`);
 
-            // --- KİŞİLER LİSTESİNİ RENDER ETME ---
-            function renderContacts(filterText = '') {
-                const filtered = state.contacts.filter(c => 
-                    c.name.toLowerCase().includes(filterText.toLowerCase())
-                );
-                
-                contactCountEl.textContent = state.contacts.length;
-                contactsListEl.innerHTML = '';
-
-                if (filtered.length === 0) {
-                    contactsListEl.innerHTML = `
-                        <div class="p-8 text-center text-wa-textSecondary text-sm">
-                            <i class="fa-solid fa-user-group text-2xl mb-2 opacity-40 block"></i>
-                            ${filterText ? 'Aramanızla eşleşen kişi bulunamadı.' : 'Henüz kimse eklenmemiş. Yukarıdaki "Arkadaş Ekle" butonunu kullanın.'}
-                        </div>
-                    `;
-                    return;
-                }
-
-                filtered.forEach(contact => {
-                    const contactMsgs = state.messages[contact.id] || [];
-                    const lastMsg = contactMsgs.length > 0 ? contactMsgs[contactMsgs.length - 1] : null;
-                    const isActive = state.activeContactId === contact.id;
-
-                    const item = document.createElement('div');
-                    item.className = `flex items-center gap-3.5 px-4 py-3.5 cursor-pointer transition-colors ${isActive ? 'bg-wa-active' : 'hover:bg-wa-hover/60'}`;
-                    
-                    const lastMsgPreview = lastMsg 
-                        ? `${lastMsg.sender === 'me' ? '<span class="text-wa-green">Siz:</span> ' : ''}${escapeHTML(lastMsg.text)}`
-                        : '<span class="italic opacity-60">Sohbet başlatmak için tıklayın</span>';
-
-                    const lastMsgTime = lastMsg ? lastMsg.time : '';
-
-                    item.innerHTML = `
-                        <div class="w-12 h-12 rounded-full ${contact.color} text-white font-semibold flex items-center justify-center text-base shrink-0 shadow-sm">
-                            ${getInitials(contact.name)}
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <div class="flex justify-between items-baseline mb-0.5">
-                                <h4 class="font-medium text-white text-base truncate">${escapeHTML(contact.name)}</h4>
-                                <span class="text-[11px] text-wa-textSecondary shrink-0 ml-2">${lastMsgTime}</span>
-                            </div>
-                            <p class="text-xs text-wa-textSecondary truncate">${lastMsgPreview}</p>
-                        </div>
-                    `;
-
-                    item.addEventListener('click', () => selectContact(contact.id));
-                    contactsListEl.appendChild(item);
+                // Eklenen kişiyi otomatik seç
+                selectContact({
+                    username: displayFriendName,
+                    normalized: friendNorm,
+                    color: friendColor
                 });
+            } catch (err) {
+                console.error("Arkadaş ekleme hatası:", err);
+                showToast("Arkadaş eklenirken bir sorun oluştu.", "error");
             }
+        });
 
-            searchContactsInput.addEventListener('input', (e) => {
-                renderContacts(e.target.value);
-            });
+        // 4. Sol Panel Kişiler Listesini Canlı Dinleme
+        function listenToContacts() {
+            if (!currentUser || !auth.currentUser) return;
+            if (unsubscribeContacts) unsubscribeContacts();
 
-            // --- KİŞİ SEÇME VE SOHBET AÇMA ---
-            function selectContact(contactId, focusInput = true) {
-                const contact = state.contacts.find(c => c.id === contactId);
-                if (!contact) return;
+            const myKey = encodeURIComponent(currentUser.normalized);
+            const contactsColRef = collection(db, 'artifacts', appId, 'public', 'data', `whatsep_contacts_${myKey}`);
 
-                state.activeContactId = contactId;
-                saveState();
-
-                // Sol listedeki aktif vurguyu güncelle
-                renderContacts(searchContactsInput.value);
-
-                // Sağ paneli görünür yap (Mobil uyumlu geçiş)
-                sidebarEl.classList.add('hidden', 'md:flex');
-                chatAreaEl.classList.remove('hidden');
-                chatAreaEl.classList.add('flex');
-
-                emptyChatState.classList.add('hidden');
-                activeChatContainer.classList.remove('hidden');
-                activeChatContainer.classList.add('flex');
-
-                // Üst başlığı doldur
-                chatHeaderAvatar.className = `w-10 h-10 rounded-full ${contact.color} text-white font-bold flex items-center justify-center text-base shrink-0`;
-                chatHeaderAvatar.textContent = getInitials(contact.name);
-                chatHeaderName.textContent = contact.name;
-                chatHeaderStatus.textContent = 'çevrimiçi';
-
-                // Mesajları çiz
-                renderMessages();
-
-                if (focusInput) {
-                    messageInput.focus();
-                }
-            }
-
-            // Mobil geri dön butonu
-            mobileBackBtn.addEventListener('click', () => {
-                state.activeContactId = null;
-                sidebarEl.classList.remove('hidden');
-                chatAreaEl.classList.add('hidden');
-                chatAreaEl.classList.remove('flex');
-                renderContacts(searchContactsInput.value);
-            });
-
-            // --- MESAJLARI RENDER ETME ---
-            function renderMessages() {
-                if (!state.activeContactId) return;
-                const msgs = state.messages[state.activeContactId] || [];
-                messagesContainer.innerHTML = '';
-
-                // Şifreleme bilgi rozeti (WhatsApp atmosferi için)
-                const infoBadge = document.createElement('div');
-                infoBadge.className = 'self-center bg-wa-panel/90 text-wa-textSecondary text-[11px] px-3.5 py-1.5 rounded-lg text-center max-w-md my-2 shadow-xs border border-wa-border/50';
-                infoBadge.innerHTML = `<i class="fa-solid fa-lock text-wa-green mr-1"></i> Bu sohbetteki mesajlar tarayıcınızda yerel olarak saklanır.`;
-                messagesContainer.appendChild(infoBadge);
-
-                msgs.forEach(msg => {
-                    appendMessageElement(msg, false);
+            unsubscribeContacts = onSnapshot(contactsColRef, (snapshot) => {
+                const list = [];
+                snapshot.forEach(docSnap => {
+                    list.push(docSnap.data());
                 });
 
-                scrollToBottom();
+                // En son etkileşime göre JS içinde sırala (Kural 2: Firestore orderBy kullanılmaz)
+                list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+                contacts = list;
+                renderContacts(searchContactsInput.value);
+            }, (error) => {
+                console.error("Kişiler dinleme hatası:", error);
+            });
+        }
+
+        function renderContacts(filterText = '') {
+            const filtered = contacts.filter(c => 
+                c.username.toLowerCase().includes(filterText.toLowerCase())
+            );
+
+            contactCountEl.textContent = contacts.length;
+            contactsListEl.innerHTML = '';
+
+            if (filtered.length === 0) {
+                contactsListEl.innerHTML = `
+                    <div class="p-8 text-center text-wa-textSecondary text-sm">
+                        <i class="fa-solid fa-user-group text-2xl mb-2 opacity-40 block"></i>
+                        ${filterText ? 'Aramanızla eşleşen kişi bulunamadı.' : 'Henüz kimse yok. "Arkadaş Ekle" butonuna tıklayıp arkadaşınızın adını girin.'}
+                    </div>
+                `;
+                return;
             }
 
-            function appendMessageElement(msg, animate = true) {
-                const isMe = msg.sender === 'me';
+            filtered.forEach(contact => {
+                const isActive = activeContact && activeContact.normalized === contact.normalized;
+                const item = document.createElement('div');
+                item.className = `flex items-center gap-3.5 px-4 py-3.5 cursor-pointer transition-colors ${isActive ? 'bg-wa-active' : 'hover:bg-wa-hover/60'}`;
+
+                const previewText = contact.lastMessage 
+                    ? `${contact.lastSender === currentUser.normalized ? '<span class="text-wa-green">Siz:</span> ' : ''}${escapeHTML(contact.lastMessage)}`
+                    : '<span class="italic opacity-60">Mesaj göndermek için tıklayın</span>';
+
+                const timeText = contact.updatedAt && contact.lastMessage ? formatTime(contact.updatedAt) : '';
+
+                item.innerHTML = `
+                    <div class="w-12 h-12 rounded-full ${contact.color || 'bg-emerald-600'} text-white font-semibold flex items-center justify-center text-base shrink-0 shadow-sm">
+                        ${getInitials(contact.username)}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex justify-between items-baseline mb-0.5">
+                            <h4 class="font-medium text-white text-base truncate">${escapeHTML(contact.username)}</h4>
+                            <span class="text-[11px] text-wa-textSecondary shrink-0 ml-2">${timeText}</span>
+                        </div>
+                        <p class="text-xs text-wa-textSecondary truncate">${previewText}</p>
+                    </div>
+                `;
+
+                item.addEventListener('click', () => selectContact(contact));
+                contactsListEl.appendChild(item);
+            });
+        }
+
+        searchContactsInput.addEventListener('input', (e) => {
+            renderContacts(e.target.value);
+        });
+
+        // 5. Kişi Seçme ve Ortak Sohbet Odasını Canlı Dinleme
+        function selectContact(contact) {
+            if (!currentUser || !auth.currentUser) return;
+            activeContact = contact;
+
+            renderContacts(searchContactsInput.value);
+
+            // Mobil ve Masaüstü görünüm ayarı
+            sidebarEl.classList.add('hidden', 'md:flex');
+            chatAreaEl.classList.remove('hidden');
+            chatAreaEl.classList.add('flex');
+
+            emptyChatState.classList.add('hidden');
+            activeChatContainer.classList.remove('hidden');
+            activeChatContainer.classList.add('flex');
+
+            // Sohbet başlığını güncelle
+            chatHeaderAvatar.className = `w-10 h-10 rounded-full ${contact.color || 'bg-emerald-600'} text-white font-bold flex items-center justify-center text-base shrink-0`;
+            chatHeaderAvatar.textContent = getInitials(contact.username);
+            chatHeaderName.textContent = contact.username;
+            chatHeaderStatus.textContent = 'gerçek zamanlı sohbet';
+
+            // Önceki sohbet dinleyicisini kapat ve yeni odayı dinle
+            if (unsubscribeMessages) unsubscribeMessages();
+
+            const roomId = getChatRoomId(currentUser.normalized, contact.normalized);
+            const messagesColRef = collection(db, 'artifacts', appId, 'public', 'data', `whatsep_room_${roomId}`);
+
+            unsubscribeMessages = onSnapshot(messagesColRef, (snapshot) => {
+                const msgs = [];
+                snapshot.forEach(docSnap => {
+                    msgs.push({ id: docSnap.id, ...docSnap.data() });
+                });
+
+                // Zaman damgasına göre kronolojik sırala
+                msgs.sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+                renderMessages(msgs);
+            }, (error) => {
+                console.error("Mesaj dinleme hatası:", error);
+            });
+
+            messageInput.focus();
+        }
+
+        mobileBackBtn.addEventListener('click', () => {
+            activeContact = null;
+            if (unsubscribeMessages) unsubscribeMessages();
+            sidebarEl.classList.remove('hidden');
+            chatAreaEl.classList.add('hidden');
+            chatAreaEl.classList.remove('flex');
+            renderContacts(searchContactsInput.value);
+        });
+
+        // 6. Mesajları Ekrana Çizme (Bizimkiler Sağda, Onlarınki Solda)
+        function renderMessages(msgs) {
+            messagesContainer.innerHTML = '';
+
+            const infoBadge = document.createElement('div');
+            infoBadge.className = 'self-center bg-wa-panel/90 text-wa-textSecondary text-[11px] px-3.5 py-1.5 rounded-lg text-center max-w-md my-2 shadow-xs border border-wa-border/50';
+            infoBadge.innerHTML = `<i class="fa-solid fa-bolt text-wa-green mr-1"></i> Mesajlar <strong>${escapeHTML(activeContact.username)}</strong> ile gerçek zamanlı olarak senkronize edilir.`;
+            messagesContainer.appendChild(infoBadge);
+
+            msgs.forEach(msg => {
+                const isMe = msg.senderNormalized === currentUser.normalized;
                 const wrapper = document.createElement('div');
-                wrapper.className = `flex w-full ${isMe ? 'justify-end' : 'justify-start'} ${animate ? 'message-anim' : ''}`;
+                wrapper.className = `flex w-full ${isMe ? 'justify-end' : 'justify-start'} message-anim`;
 
                 const bubble = document.createElement('div');
                 bubble.className = `max-w-[80%] sm:max-w-[65%] px-3.5 py-2 rounded-2xl shadow-sm relative text-sm sm:text-[15px] leading-relaxed break-words ${
@@ -657,142 +519,69 @@
                 bubble.innerHTML = `
                     <div class="pr-12">${escapeHTML(msg.text)}</div>
                     <div class="text-[10px] ${isMe ? 'text-emerald-200/75' : 'text-wa-textSecondary'} flex items-center justify-end gap-1 mt-0.5 select-none">
-                        <span>${msg.time}</span>
+                        <span>${formatTime(msg.timestamp)}</span>
                         ${isMe ? '<i class="fa-solid fa-check-double text-sky-400 text-[10px]"></i>' : ''}
                     </div>
                 `;
 
                 wrapper.appendChild(bubble);
                 messagesContainer.appendChild(wrapper);
-            }
-
-            function scrollToBottom() {
-                messagesContainer.scrollTop = messagesContainer.scrollHeight;
-            }
-
-            // --- MESAJ GÖNDERME VE OTOMATİK YANIT ---
-            messageForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                sendMessage();
             });
 
-            function sendMessage() {
-                const text = messageInput.value.trim();
-                if (!text || !state.activeContactId) return;
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
 
-                const contactId = state.activeContactId;
-                const newMsg = {
-                    id: 'msg_' + Date.now(),
-                    sender: 'me',
+        // 7. Gerçek Zamanlı Mesaj Gönderme
+        messageForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser || !activeContact || !auth.currentUser) return;
+
+            const text = messageInput.value.trim();
+            if (!text) return;
+
+            messageInput.value = '';
+            const now = Date.now();
+            const roomId = getChatRoomId(currentUser.normalized, activeContact.normalized);
+
+            try {
+                // Ortak sohbet odasına mesajı ekle
+                const messagesColRef = collection(db, 'artifacts', appId, 'public', 'data', `whatsep_room_${roomId}`);
+                await addDoc(messagesColRef, {
+                    senderName: currentUser.username,
+                    senderNormalized: currentUser.normalized,
                     text: text,
-                    time: getCurrentTime()
-                };
+                    timestamp: now
+                });
 
-                if (!state.messages[contactId]) state.messages[contactId] = [];
-                state.messages[contactId].push(newMsg);
-                saveState();
+                // Her iki kullanıcının sol menüsündeki son mesaj önizlemesini güncelle
+                const myKey = encodeURIComponent(currentUser.normalized);
+                const friendKey = encodeURIComponent(activeContact.normalized);
 
-                messageInput.value = '';
-                appendMessageElement(newMsg, true);
-                scrollToBottom();
-                renderContacts(searchContactsInput.value);
+                const myContactRef = doc(db, 'artifacts', appId, 'public', 'data', `whatsep_contacts_${myKey}`, friendKey);
+                await setDoc(myContactRef, {
+                    lastMessage: text,
+                    lastSender: currentUser.normalized,
+                    updatedAt: now
+                }, { merge: true });
 
-                // Karşı taraftan gerçekçi otomatik yanıt simülasyonu başlat
-                triggerAutoReply(contactId, text);
+                const theirContactRef = doc(db, 'artifacts', appId, 'public', 'data', `whatsep_contacts_${friendKey}`, myKey);
+                await setDoc(theirContactRef, {
+                    username: currentUser.username,
+                    normalized: currentUser.normalized,
+                    color: currentUser.color,
+                    lastMessage: text,
+                    lastSender: currentUser.normalized,
+                    updatedAt: now
+                }, { merge: true });
+
+            } catch (err) {
+                console.error("Mesaj gönderme hatası:", err);
+                showToast("Mesaj gönderilemedi.", "error");
             }
-
-            function triggerAutoReply(targetContactId, userText) {
-                // Kullanıcı hala aynı sohbetteyse "yazıyor..." göster
-                if (state.activeContactId === targetContactId) {
-                    chatHeaderStatus.textContent = 'yazıyor...';
-                    chatHeaderStatus.classList.add('text-wa-green', 'font-medium');
-                }
-
-                const delay = 1000 + Math.random() * 1200; // 1 - 2.2 saniye arası doğal gecikme
-                setTimeout(() => {
-                    // Durumu normale döndür
-                    if (state.activeContactId === targetContactId) {
-                        chatHeaderStatus.textContent = 'çevrimiçi';
-                        chatHeaderStatus.classList.remove('text-wa-green', 'font-medium');
-                    }
-
-                    // Kullanıcının mesajına göre bağlamsal veya rastgele yanıt seç
-                    let replyText = generateContextualReply(userText);
-
-                    const replyMsg = {
-                        id: 'msg_' + Date.now(),
-                        sender: 'them',
-                        text: replyText,
-                        time: getCurrentTime()
-                    };
-
-                    if (!state.messages[targetContactId]) state.messages[targetContactId] = [];
-                    state.messages[targetContactId].push(replyMsg);
-                    saveState();
-
-                    // Eğer kullanıcı hala o kişinin sohbetindeyse ekrana bas
-                    if (state.activeContactId === targetContactId) {
-                        appendMessageElement(replyMsg, true);
-                        scrollToBottom();
-                    }
-                    
-                    // Sol listedeki son mesaj önizlemesini güncelle
-                    renderContacts(searchContactsInput.value);
-                }, delay);
-            }
-
-            function generateContextualReply(input) {
-                const lower = input.toLowerCase();
-                if (lower.includes('merhaba') || lower.includes('selam') || lower.includes('slm')) {
-                    return `Selam ${state.currentUser?.name || ''}! Nasılsın? 😊`;
-                }
-                if (lower.includes('nasılsın') || lower.includes('naber')) {
-                    return "İyiyim çok teşekkürler, senden naber? Günün nasıl geçiyor?";
-                }
-                if (lower.includes('görüşürüz') || lower.includes('bay') || lower.includes('hoşça kal')) {
-                    return "Görüşmek üzere, kendine çok iyi bak! 👋";
-                }
-                if (lower.endsWith('?')) {
-                    const qReplies = [
-                        "Bence kesinlikle evet!",
-                        "Şu an tam emin değilim ama birazdan netleştiririz.",
-                        "Harika bir soru, üzerine biraz düşünelim 🤔"
-                    ];
-                    return qReplies[Math.floor(Math.random() * qReplies.length)];
-                }
-                return autoReplies[Math.floor(Math.random() * autoReplies.length)];
-            }
-
-            // Manuel Yanıt Simüle Et Butonu (Çift yönlü test için)
-            simulateReplyBtn.addEventListener('click', () => {
-                if (!state.activeContactId) return;
-                const randomMsg = autoReplies[Math.floor(Math.random() * autoReplies.length)];
-                const replyMsg = {
-                    id: 'msg_' + Date.now(),
-                    sender: 'them',
-                    text: randomMsg,
-                    time: getCurrentTime()
-                };
-                state.messages[state.activeContactId].push(replyMsg);
-                saveState();
-                appendMessageElement(replyMsg, true);
-                scrollToBottom();
-                renderContacts(searchContactsInput.value);
-            });
-
-            // Sohbet geçmişini temizleme
-            clearChatBtn.addEventListener('click', () => {
-                if (!state.activeContactId) return;
-                state.messages[state.activeContactId] = [];
-                saveState();
-                renderMessages();
-                renderContacts(searchContactsInput.value);
-                showToast('Sohbet geçmişi temizlendi.');
-            });
-
-            // Uygulamayı başlat
-            initApp();
         });
+
+        // Uygulamayı başlat
+        initAuth();
     </script>
 </body>
 </html>
